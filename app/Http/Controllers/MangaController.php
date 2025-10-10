@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 
 use App\Services\MangaService;
+use App\Services\GenreService;
+use App\Models\Manga;
 use Illuminate\Http\Request;
 
 class MangaController extends Controller
@@ -22,6 +24,22 @@ class MangaController extends Controller
         }
 
         catch(\Exception $exception){
+            return view('error', compact('exception'));
+        }
+    }
+
+    public function addManga()
+    {
+        try
+        {
+            $service=new GenreService();
+            $genres=$service->getListGenres();
+            $manga=new Manga();
+            return view('formManga.blade.php',compact('genres','manga'));
+
+        }
+        catch(\Exception $exception)
+        {
             return view('error', compact('exception'));
         }
     }

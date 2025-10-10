@@ -33,7 +33,7 @@
 
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link disabled" aria-disabled="true" href="{{route('addManga')}}">Ajouter</a>
+                        <a class="nav-link " href="{{route('addManga')}}">Ajouter</a>
                     </li>
                 </ul>
             </div>
