@@ -2,7 +2,25 @@
 
 namespace App\Services;
 
+use App\Exceptions\UserException;
+use App\Models\Dessinateur;
+use Illuminate\Database\QueryException;
+
 class DessinateurService
 {
+    public function getListDessinateur()
+    {
+        try
+        {
+            $liste=Dessinateur::all();
+            return $liste;
+        }
+        catch(QueryException $exception)
+        {
+            $userMessage="Impossible dacceder a la base de données";
+            throw new UserException($userMessage, $exception->getMessage(), $exception->getCode());
+        }
+    }
+
 
 }

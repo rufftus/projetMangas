@@ -26,4 +26,17 @@ class MangaService
         }
     }
 
+    public function saveManga(Manga $manga)
+    {
+        try
+        {
+            $manga->save();
+        }
+        catch (QueryException $exception)
+        {
+            $userMessage="Impossible de mettre a jour la base de donnees";
+            throw new UserException($userMessage, $exception->getMessage(), $exception->getCode());
+        }
+    }
+
 }

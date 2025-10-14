@@ -2,7 +2,13 @@
 
 namespace App\Models;
 
-class Dessinateur
+use Illuminate\Database\Eloquent\Model;
+
+class Dessinateur extends Model
 {
+    protected $table = 'dessinateur';
+    protected $primaryKey = 'id_dessinateur';
+    public $timestamps = false;
+
 
 }
