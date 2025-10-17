@@ -12,3 +12,7 @@ Route::get('/listerMangas',[MangaController::class,'listMangas'])->name('listMan
 
 Route::get('/ajouterManga',[MangaController::class,'addManga'])->name('addManga');
 Route::post('/validerManga',[MangaController::class,'validManga'])->name('validManga');
+
+Route::get('/editerManga/{id}',[MangaController::class,'editManga'])->name('editManga');
+
+Route::get('/supprimerManga/{id}',[MangaController::class,'removeManga'])->name('removeManga');

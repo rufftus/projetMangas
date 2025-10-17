@@ -1,10 +1,15 @@
 @extends('layouts.master')
 @section('content')
+
     <form method="POST" action="{{route('validManga') }}" enctype="multipart/form-data">
-    <div class="form-group">
+
+        @csrf
+        <input type="hidden" name="id" value="{{$manga->id_manga}}">
+
+        <div class="form-group">
         <label class="col-md-3">Titre:</label>
         <div class="col-md-6">
-            <input type="text" name="titre" value="{{$manga->titre}}" class="form-control" required>
+            <input type="text" name="titre" value="{{$manga->titre}}" required  class="form-control" >
         </div>
     </div><br>
 
@@ -59,7 +64,7 @@
         <div class="form-group">
             <label class="col-md-3">Couverture</label>
             <div class="col-md-6">
-                <input type="hidden" name="MAX_FILE_SIZE" value="204800">
+                <input type="hidden" name="MAX_FILE_SIZE" value="504800">
                 <input type="file" accept="image/*" name="couv" class="form-control">
             </div>
         </div>

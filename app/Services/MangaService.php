@@ -34,9 +34,39 @@ class MangaService
         }
         catch (QueryException $exception)
         {
-            $userMessage="Impossible de mettre a jour la base de donnees";
+            if(!$manga->id_genre){
+                $userMessage="Vous devevez selectionner une genre";
+            }
+            else if(!$manga->id_dessinateur)
+            {
+                $userMessage="Vous devez selectionner un dessinateur";
+            }
+            else if(!$manga->id_scenariste)
+            {
+                $userMessage="Vous devez selectionner un scenariste";
+            }
+            else if(!$manga->couverture)
+            {
+                $userMessage="Vous devez selectionner une image de couverture";
+            }
+            else
+            {
+                $userMessage="Impossible de mettre a jour la base de données";
+            }
             throw new UserException($userMessage, $exception->getMessage(), $exception->getCode());
         }
+    }
+
+    public function getManga($id)
+    {
+        $manga=Manga::query()->find($id);
+        return $manga;
+    }
+
+    public function deleteManga($id_manga)
+    {
+        $manga=Manga::query()->find($id_manga);
+        $manga->delete();
     }
 
 }
