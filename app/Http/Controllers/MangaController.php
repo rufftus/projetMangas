@@ -68,7 +68,7 @@ class MangaController extends Controller
             if($couv)
             {
                 $manga->couverture=$couv->getClientOriginalName();
-                $couv->move(public_path() . 'assets\\images\\', $manga->couverture);
+                $couv->move(public_path() . '\assets\images', $manga->couverture);
             }
             $service->saveManga($manga);
             return redirect()->route('listMangas');
@@ -89,7 +89,7 @@ class MangaController extends Controller
             $genres=$service->getListGenres();
             $dessinateurs=$serviced->getListDessinateur();
             $scenaristes=$services->getListScenariste();
-            $manga=$service->getManga($id);
+            $manga=$service->getManga($id);//ici ca ne reconnait pas jsp pourquoi?
             return view('formManga',compact('genres','manga','dessinateurs','scenaristes'));
 
         }

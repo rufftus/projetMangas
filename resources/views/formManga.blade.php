@@ -10,6 +10,9 @@
         <label class="col-md-3">Titre:</label>
         <div class="col-md-6">
             <input type="text" name="titre" value="{{$manga->titre}}" required  class="form-control" >
+            @if ($manga->titre==$titre->titre) selected @endif>
+
+
         </div>
     </div><br>
 
@@ -22,6 +25,9 @@
             <option value="{{$genre->id_genre}}">
                 {{$genre->lib_genre}}
             </option>
+
+            @if ($manga->id_genre==$genre->id_genre) selected @endif>
+
         @endforeach
     </select><br>
 
@@ -34,6 +40,9 @@
             <option value="{{$dessinateur->id_dessinateur}}">
                 {{"$dessinateur->nom_dessinateur $dessinateur->prenom_dessinateur"}}
             </option>
+
+            @if ($manga->id_dessinateur==$dessinateurs->nom_dessinateur  ) selected @endif>
+
         @endforeach
     </select><br>
 
@@ -57,6 +66,8 @@
         <label class="col-md-3">Prix:</label>
         <div class="col-md-6">
             <input type="number" name="prix" value="{{$manga->prix}}" class="form-control" required>
+            @if ($manga->prix==$prix->prix) selected @endif>
+
         </div>
     </div>
         <br>
