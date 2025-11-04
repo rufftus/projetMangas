@@ -83,13 +83,15 @@ class MangaController extends Controller
     {
         try
         {
-            $service=new GenreService();
+            $service=new MangaService();
+            $serviceG=new GenreService();
             $serviced=new DessinateurService();
             $services=new ScenaristeService();
-            $genres=$service->getListGenres();
+            $manga=$service->getManga($id);//ici ca ne reconnait pas jsp pourquoi?
+
+            $genres=$serviceG->getListGenres();
             $dessinateurs=$serviced->getListDessinateur();
             $scenaristes=$services->getListScenariste();
-            $manga=$service->getManga($id);//ici ca ne reconnait pas jsp pourquoi?
             return view('formManga',compact('genres','manga','dessinateurs','scenaristes'));
 
         }
@@ -104,7 +106,7 @@ class MangaController extends Controller
     {
         $service = new MangaService();
         $service->deleteManga($id_manga);
-        return redirect(url('/listMangas'));
+        return redirect(route('listMangas'));
     }
 
 }

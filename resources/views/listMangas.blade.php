@@ -46,7 +46,7 @@
             <td>{{$manga->prix}}</td>
             <td><a href="{{route('editManga',$manga->id_manga)}}"><i class="bi"></i>🖊</a></td>
             <td><a onclick="return confirm('Supprimer ce manga ?')"
-                   href="{{url('/removeManga/'.$manga->id_manga)}}"><i class="bi">🗑️</i></a></td>
+                   href="{{route('removeManga',$manga->id_manga)}}"><i class="bi">🗑️</i></a></td>
         </tr>
 
     @endforeach
