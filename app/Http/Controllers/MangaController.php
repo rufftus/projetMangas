@@ -10,6 +10,7 @@ use App\Services\DessinateurService;
 use App\Services\ScenaristeService;
 use App\Models\Manga;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class MangaController extends Controller
 {
@@ -35,15 +36,8 @@ class MangaController extends Controller
     {
         try
         {
-            $service=new GenreService();
-            $serviced=new DessinateurService();
-            $services=new ScenaristeService();
-            $genres=$service->getListGenres();
-            $dessinateurs=$serviced->getListDessinateur();
-            $scenaristes=$services->getListScenariste();
             $manga=new Manga();
-            return view('formManga',compact('genres','manga','dessinateurs','scenaristes'));
-
+            return $this->showManga($manga);
         }
         catch(\Exception $exception)
         {
@@ -56,8 +50,13 @@ class MangaController extends Controller
         try
         {
             $service=new MangaService();
-            $manga=new Manga();
-
+            $id=$request->input('id');
+            if($id){
+                $manga=$service->getManga($id);
+            }
+            else{
+                $manga=new Manga();
+            }
             $manga->titre=$request->input('titre');
             $manga->id_genre=$request->input('genre');
             $manga->id_dessinateur=$request->input('dessinateur');
@@ -70,6 +69,21 @@ class MangaController extends Controller
                 $manga->couverture=$couv->getClientOriginalName();
                 $couv->move(public_path() . '\assets\images', $manga->couverture);
             }
+
+
+            try {
+                $request->validate([
+                    'titre' => 'required|max:250',
+                    'genre' => 'required|exists:genre,id_genre',
+                    'dessinateur' => 'required|exists:dessinateur,id_dessinateur',
+                    'scenaristes' => 'required|exists:scenariste,id_scenariste',
+                    'prix' => 'required|numeric|between:0,1000',
+                ]);
+            } catch (ValidationException $exception) {
+                return $this->showManga($manga)->withErrors($exception->validator);
+            }
+
+
             $service->saveManga($manga);
             return redirect()->route('listMangas');
         }
@@ -83,21 +97,9 @@ class MangaController extends Controller
     {
         try
         {
-            $serviceG=new GenreService();
-            $genres=$serviceG->getListGenres();
-
-            $serviced=new DessinateurService();
-            $dessinateurs=$serviced->getListDessinateur();
-
-            $services=new ScenaristeService();
-            $scenaristes=$services->getListScenariste();
-
             $service=new MangaService();
-            $manga=$service->getManga($id);//ici ca ne reconnait pas jsp pourquoi?
-
-
-            return view('formManga',compact('genres','manga','dessinateurs','scenaristes'));
-
+            $manga=$service->getManga($id);
+            return $this->showManga($manga);
         }
         catch(\Exception $exception)
         {

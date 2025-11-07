@@ -15,7 +15,7 @@
     </div><br>
 
         <label class="col-md-3">Genre:</label>
-    <select class="form-select" name="genre">
+    <select class="form-select @error('genre') border-danger @enderror" name="genre">
         <option value="" disabled selected>
             Selectionnez un genre
         </option>
@@ -30,7 +30,7 @@
     </select><br>
 
         <label class="col-md-3">Dessinateur:</label>
-    <select class="form-select" name="dessinateur">
+    <select class="form-select @error('dessinateur') border-danger @enderror" name="dessinateur">
         <option value="" disabled selected>
             Selectionnez un dessinateur
         </option>
@@ -45,7 +45,7 @@
     </select><br>
 
         <label class="col-md-3">Scenariste:</label>
-        <select class="form-select" name="scenaristes">
+        <select class="form-select @error('scenaristes') border-danger @enderror" name="scenaristes">
             <option value="" disabled selected>
                 Selectionnez un scenariste
             </option>
@@ -63,7 +63,7 @@
     <div class="form-group">
         <label class="col-md-3">Prix:</label>
         <div class="col-md-6">
-            <input type="number" name="prix" value="{{$manga->prix}}" class="form-control" required>
+            <input type="number" name="prix" value="{{$manga->prix}}" class="form-control @error('prix') border-danger @enderror" required>
 
 
         </div>
@@ -91,7 +91,15 @@
             </div>
         </div>
 
-
+    @if($errors->any())
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach($errors->all() as $error)
+                        <li>{{$error}}</li>
+                    @endforeach
+                </ul>
+            </div>
+    @endif
 
 
 
