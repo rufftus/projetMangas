@@ -35,7 +35,7 @@
             Selectionnez un dessinateur
         </option>
         @foreach($dessinateurs as $dessinateur)
-            <option value="{{$dessinateur->id_dessinateur}}"             @if ($manga->id_dessinateur==$dessinateurs->nom_dessinateur) selected @endif>
+            <option value="{{$dessinateur->id_dessinateur}}"             @if ($manga->id_dessinateur==$dessinateur->id_dessinateur) selected @endif>
                 >
                 {{"$dessinateur->nom_dessinateur $dessinateur->prenom_dessinateur"}}
             </option>
@@ -50,7 +50,7 @@
                 Selectionnez un scenariste
             </option>
             @foreach($scenaristes as $scenariste)
-                <option value="{{$scenariste->id_scenariste}}">
+                <option value="{{$scenariste->id_scenariste}}"   @if ($manga->id_scenariste==$scenariste->id_scenariste) selected @endif>
                     {{"$scenariste->nom_scenariste $scenariste->prenom_scenariste"}}
                 </option>
             @endforeach
