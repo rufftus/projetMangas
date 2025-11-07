@@ -69,4 +69,9 @@ class MangaService
         $manga->delete();
     }
 
+    public function getListMangasGenre($id_genre)
+    {
+        return Manga::where('id_genre', $id_genre)->get();
+    }
+
 }

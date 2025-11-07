@@ -79,6 +79,10 @@ class MangaController extends Controller
                     'scenaristes' => 'required|exists:scenariste,id_scenariste',
                     'prix' => 'required|numeric|between:0,1000',
                 ]);
+                if(!$manga->couverture){
+                    throw ValidationException::withMessages(['couv'=>'vous devez fournir une image de couverture']);
+                }
+
             } catch (ValidationException $exception) {
                 return $this->showManga($manga)->withErrors($exception->validator);
             }
@@ -127,6 +131,23 @@ class MangaController extends Controller
         $scenaristes=$serviceS->getListScenariste();
 
         return view('formManga', compact('genres','dessinateurs', 'scenaristes','manga'));
+
+    }
+
+    public function searchGenre($id_genre){
+        try {
+            $service = new MangaService();
+            $mangas = $service->getListMangasGenre($id_genre);
+
+            $serviceG = new GenreService();
+            $genres = $serviceG->getListGenres();
+
+            $selectedGenre = $id_genre;
+
+            return view('listMangas', compact('mangas', 'genres', 'selectedGenre'));
+        } catch (\Exception $exception) {
+            return view('error', compact('exception'));
+        }
 
     }
 

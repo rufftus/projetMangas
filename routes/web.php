@@ -16,3 +16,13 @@ Route::post('/validerManga',[MangaController::class,'validManga'])->name('validM
 Route::get('/editerManga/{id}',[MangaController::class,'editManga'])->name('editManga');
 
 Route::get('/supprimerManga/{id}',[MangaController::class,'removeManga'])->name('removeManga');
+
+
+
+Route::get('/cherhcerGenre',[MangaController::class,'searchGenre'])->
+name('searchGenre');
+
+Route::post('/validerGenre',[MangaController::class,'validGenre'])->
+name('validGenre');
+
+
